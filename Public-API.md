@@ -28,9 +28,9 @@ If you're familiar with Liquid and want to leverage its capabilities for your OC
 
 ## customCheckoutButton
 
-| Type     | Description                                                                                                                                                                                                                                                                                         |
-|:---------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `string` | Specifies a selector for an element. When this element is clicked, it activates the OneClickUpsell pre-purchase popup. This is particularly useful when the checkout button is placed outside a standard form or if the form lacks the necessary attributes to automatically trigger the OCU popup. |
+| Type     | Description                                                                                                                                                                                                                                                                                                                                                                                   |
+|:---------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `string` | Specifies a selector for an element. When this element is clicked, it activates the OneClickUpsell pre-purchase popup. This is particularly useful when the checkout button is placed outside a standard form or if the form lacks the necessary attributes to automatically trigger the OCU popup. Such scenarios may arise when a merchant uses a third-party cart solution on their store. |
 
 **Example:**
 ```javascript
