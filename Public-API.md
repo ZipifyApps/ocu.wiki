@@ -1,6 +1,6 @@
 # Zipify OneClickUpsell (OCU) Public API
 
-Welcome to the Zipify OneClickUpsell (OCU) Public API. This documentation will walk you through the setup and use of custom fields to extend and customize the functionality of OCU on your store.
+Welcome to the Zipify OneClickUpsell (OCU) Public API. This documentation will walk you through the setup and use of custom fields to extend and customize the functionality of OCU pre-purchase popup on your store.
 
 Before using the custom fields provided in this guide, you must first include the OCU initialization code. This code establishes the necessary namespaces for the custom fields and prepares your environment for further configuration.
 
