@@ -927,9 +927,9 @@ Zipify.OCU.api.customShippingInsurance = {
 
 &nbsp;
 
-| Opportunity             | Description                                                                   |
-|:------------------------|:------------------------------------------------------------------------------|
-| Use liquid control flow | You can use liquid control flows, for example IF condition in extend snippet. |
+| Opportunity             | Description                                                                                                                                        |
+|:------------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------|
+| Use liquid control flow | Liquid provides dynamic content rendering within Shopify templates. You can integrate conditions within snippets for more tailored customizations. |
 
 **Example:**
 ```javascript
@@ -937,3 +937,5 @@ Zipify.OCU.api.customShippingInsurance = {
     // some code
 {% endif %}
 ```
+
+Note: remember about [Using Liquid for Customizations](https://github.com/ZipifyApps/ocu/wiki/Public-API#using-liquid-for-customizations).
