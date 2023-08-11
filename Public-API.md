@@ -287,9 +287,9 @@ Zipify.OCU.api.preventReloadPersistedPage = true;
 
 ## customLineItemAttributes
 
-| Type     | Description                                                                                                                                                                                                                                                                                                                                                           |
-|:---------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `string` | Specifies a selector for a node to which OCU attributes should be added. This is particularly useful for integrating OCU pre-purchase discounts at the product location, ensuring they render correctly in the cart drawer, cart page, or minicart. By identifying the right node, OCU can apply the appropriate attributes, thus reflecting the discount accurately. |
+| Type     | Description                                                                                                                                                                                                                                                                                                                                                          |
+|:---------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `string` | Specifies a selector for a node to which OCU attributes should be added. This is particularly useful for integrating OCU pre-purchase discounts at the product location, ensuring they render correctly in the cart drawer, cart page or minicart. By identifying the right node, OCU can apply the appropriate attributes, thus reflecting the discount accurately. |
 
 **Example:**
 ```javascript
