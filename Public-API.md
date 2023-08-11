@@ -405,7 +405,7 @@ By defining a custom implementation for refreshCart, developers can integrate th
 Zipify.OCU.api.isWindowLocationForClickListener = true;
 ```
 
-By setting this property to true, developers can ensure that the Zipify OCU application's events take precedence over events from other scripts or apps. This is particularly helpful when there's a conflict between multiple event listeners attached to button.
+By setting this property to true, developers can ensure that the Zipify OCU application's events take precedence over events from other scripts or apps. This is particularly helpful when there's a conflict between multiple event listeners attached to the button.
 
 &nbsp;
 
