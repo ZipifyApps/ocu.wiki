@@ -708,9 +708,9 @@ Note: To display the OCU (One Click Upsell) popup using this feature, product da
 
 ## customPageName
 
-| Type     | Description                                                                                                                                                                                                                                                             |
-|:---------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `string` | Used to provide the ability to specify a custom page name for handling the display of the pre-purchase popup on a custom page. This should be used in conjunction with the [enableCustomPages](https://github.com/ZipifyApps/ocu/wiki/Snippet#enablecustompages) field. |
+| Type     | Description                                                                                                                                                                                                                                                                |
+|:---------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `string` | Used to provide the ability to specify a custom page name for handling the display of the pre-purchase popup on a custom page. This should be used in conjunction with the [enableCustomPages](https://github.com/ZipifyApps/ocu/wiki/Public-API#enablecustompages) field. |
 
 **Example:**
 ```javascript
@@ -824,9 +824,9 @@ Zipify.OCU.api.moneyFormat = Shopify.money_format;
 
 ## customSkipCart
 
-| Type      | Description                                                                                                                                                                                                                                                                                                                                    |
-|:----------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `boolean` | Enables custom payload settings for the "Add to Cart" request in relation to the skip cart functionality. If set to true, it indicates the utilization of a custom payload. For the configuration of this payload, leverage the [getCustomAddToCartData](https://github.com/ZipifyApps/ocu/wiki/Snippet#getcustomaddtocartdata) field.         |
+| Type      | Description                                                                                                                                                                                                                                                                                                                               |
+|:----------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `boolean` | Enables custom payload settings for the "Add to Cart" request in relation to the skip cart functionality. If set to true, it indicates the utilization of a custom payload. For the configuration of this payload, leverage the [getCustomAddToCartData](https://github.com/ZipifyApps/ocu/wiki/Public-API#getcustomaddtocartdata) field. |
 
 **Example:**
 ```javascript
