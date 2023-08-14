@@ -6,7 +6,7 @@ Before using the custom fields provided in this guide, you must first include th
 
 ## Initial Setup
 
-To integrate OCU custom fields into your store, paste the following initialization code into your store theme:
+To enable OCU API, paste the following initialization code:
 
 ```javascript
 ((o,c,u)=>{o[c]=o[c]||{},o[u]=o[u]||{},o[c].OCU={api:o[u]}})(window,'Zipify','OCUApi');
@@ -56,18 +56,26 @@ Zipify.OCU.api.customAddToCartButton = 'desired selector';
 
 &nbsp;
 
-## customAddToCartEvent
+[//]: # (## customAddToCartEvent)
 
-| Type      | Description                                                                                                                                                                                                                                                                                              |
-|:----------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `boolean` | When set to true, this option programmatically triggers a click event on the "add to cart" button and subsequently ensures that the button remains enabled (i.e., not disabled). This can be useful when you want to mimic user interactions or ensure the button stays active for further interactions. |
+[//]: # ()
+[//]: # (| Type      | Description                                                                                                                                                                                                                                                                                              |)
 
-**Example:**
-```javascript
-Zipify.OCU.api.customAddToCartEvent = true;
-```
+[//]: # (|:----------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|)
 
-&nbsp;
+[//]: # (| `boolean` | When set to true, this option programmatically triggers a click event on the "add to cart" button and subsequently ensures that the button remains enabled &#40;i.e., not disabled&#41;. This can be useful when you want to mimic user interactions or ensure the button stays active for further interactions. |)
+
+[//]: # ()
+[//]: # (**Example:**)
+
+[//]: # (```javascript)
+
+[//]: # (Zipify.OCU.api.customAddToCartEvent = true;)
+
+[//]: # (```)
+
+[//]: # ()
+[//]: # (&nbsp;)
 
 ## customAddToCartEventHandler
 
@@ -87,7 +95,6 @@ Zipify.OCU.api.customAddToCartEventHandler = (button) => {
 If you want to ensure the button remains enabled and then trigger a click event after custom logic:
 ```javascript
 Zipify.OCU.api.customAddToCartEventHandler = (button) => {
-    if (!button) return;
     button.disabled = false;
     button.click(); // Alternatively: button.dispatchEvent(new PointerEvent('click', { cancelable: true, bubbles: true }));
 };
@@ -135,15 +142,12 @@ Zipify.OCU.api.customAddToCartFetch = ({ url, method, data }) => {
 ```javascript
 Zipify.OCU.api.customAddToCartFetch = ({ url, method, data }) => {
     try {
-        const cartLocation = OCUApi.context.popupDispatcher.targetAction === 'cart';
         const body = JSON.stringify(data);
         const options = { method, body, headers: {'Content-Type': 'application/json'}};
 
         return new Promise(async (resolve) => {
             const cart = await fetch(url, options).then((res) => res.json());
             resolve({ data: cart });
-
-            if (!cartLocation) location.assign('/cart');
         });
     } catch (e) {
         return Promise.reject(e);
@@ -261,9 +265,9 @@ Zipify.OCU.api.getCustomAddToCartData = () => {
 
 ## preventReloadOnNavigate
 
-| Type      | Description                                                                                                                                                                                                                 |
-|:----------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `boolean` | Determines whether the page should be reloaded during navigation actions, like when using the browser's back button. Some merchants may wish to disable this behavior to preserve the state or speed of their cached pages. |
+| Type      | Description                                                                                                                                                                                                                   |
+|:----------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `boolean` | By default, OCU always reloads the page when using the browser's back button. The preventReloadOnNavigate field allows you to control this behavior. Disabling it can help in preserving the state and speed of cached pages. |
 
 **Example:**
 ```javascript
@@ -274,9 +278,9 @@ Zipify.OCU.api.preventReloadOnNavigate = true;
 
 ## preventReloadPersistedPage
 
-| Type      | Description                                                                                                                                                                                                                                                                                                                                |
-|:----------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `boolean` | Controls whether to prevent the reload of a custom persisted page when returning to it. A persisted page is one that retains its last state or location in memory. This can be useful in situations where users navigate away from a page and then return, expecting to find it in the same state. Disabling the reload allows the user to |
+| Type      | Description                                                                                                                                                                                                                                                                                        |
+|:----------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `boolean` | Controls whether to prevent the reload of a custom persisted page when returning to it. A persisted page is one that retains its last state or location in memory. This can be useful in situations where users navigate away from a page and then return, expecting to find it in the same state. |
 
 **Example:**
 ```javascript
