@@ -26,11 +26,14 @@ If you're familiar with Liquid and want to leverage its capabilities for your OC
 {% render 'file-name' %}
 ```
 
+## Note on fields with an Asterisk (*):
+Fields marked with an asterisk (*) indicate that they are to be used in conjunction with another related field. It's essential to ensure that both fields are properly configured to achieve the desired functionality. When implementing such fields, be sure to refer to the accompanying description and example to understand their interdependent nature.
+
 ## customCheckoutButton
 
-| Type     | Description                                                                                                                                                                                                                                                                                                                                                                                   |
-|:---------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `string` | Specifies a selector for an element. When this element is clicked, it activates the OneClickUpsell pre-purchase popup. This is particularly useful when the checkout button is placed outside a standard form or if the form lacks the necessary attributes to automatically trigger the OCU popup. Such scenarios may arise when a merchant uses a third-party cart solution on their store. |
+| Type     | Description                                                                                                                                                                                                                                                                                                                                                                     |
+|:---------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `string` | Specifies a selector for an element. When this element is clicked, it activates the OneClickUpsell pre-purchase popup. This is particularly useful when the checkout button is placed outside a standard form or if the form lacks the necessary attributes to automatically trigger the OCU popup. Such scenarios may arise when a store utilizes a third-party cart solution. |
 
 **Example:**
 ```javascript
@@ -58,9 +61,9 @@ Zipify.OCU.api.customBuyNowButton = 'desired selector';
 
 ## customAddToCartButton
 
-| Type     | Description                                                                                                                                                                                                                                                                                                                                                                                                                                |
-|:---------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `string` | Specifies a selector for an element on the product page. When this element is clicked, it activates the OneClickUpsell pre-purchase popup. This is particularly useful when the "add to cart" button is placed outside a typical form or if the form doesn't have the necessary attributes to naturally trigger the OCU popup. Such situations might occur when a merchant uses custom pages created through page builders on their store. |
+| Type     | Description                                                                                                                                                                                                                                                                                                                                                                                                              |
+|:---------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `string` | Specifies a selector for an element on the product page. When this element is clicked, it activates the OneClickUpsell pre-purchase popup. This is particularly useful when the "add to cart" button is placed outside a typical form or if the form doesn't have the necessary attributes to naturally trigger the OCU popup. Such situations might occur when a store uses custom pages created through page builders. |
 
 **Example:**
 ```javascript
@@ -170,7 +173,7 @@ Zipify.OCU.api.customAddToCartFetch = ({ url, method, data }) => {
 };
 ```
 
-Note: The above examples are meant to provide a general structure. You may need to adjust them according to the specifics of your application and the exact behavior you want to achieve.
+> **Note:** The above examples are meant to provide a general structure. You may need to adjust them according to the specifics of your application and the exact behavior you want to achieve.
 
 &nbsp;
 
@@ -211,7 +214,7 @@ Zipify.OCU.api.customCheckoutForm = 'desired selector';
 // examples of selectors: '#slidecart-checkout-form', 'form[action="/cart"]'
 ```
 
-Note: This functionality is particularly useful in scenarios where third-party solutions or custom page builders result in unconventional checkout form structures. It ensures that the OneClickUpsell application can still detect and interact with the checkout form correctly.
+> **Note:** This functionality is particularly useful in scenarios where third-party solutions or custom page builders result in unconventional checkout form structures. It ensures that the OneClickUpsell application can still detect and interact with the checkout form correctly.
 
 &nbsp;
 
@@ -228,7 +231,7 @@ Zipify.OCU.api.customCheckoutDuplicatedForm = 'desired selector';
 // examples of selectors: 'form[action="/cart"]'
 ```
 
-Note: This functionality is crucial in scenarios where there might be more than one checkout form due to design choices, third-party integrations, or other reasons. Using the correct selector ensures the application interacts with the intended form, avoiding potential conflicts or issues.
+> **Note:** This functionality is crucial in scenarios where there might be more than one checkout form due to design choices, third-party integrations, or other reasons. Using the correct selector ensures the application interacts with the intended form, avoiding potential conflicts or issues.
 
 &nbsp;
 
@@ -306,9 +309,9 @@ Zipify.OCU.api.preventReloadPersistedPage = true;
 
 ## customLineItemAttributes
 
-| Type     | Description                                                                                                                                                                                                                                                                                                                                                          |
-|:---------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `string` | Specifies a selector for a node to which OCU attributes should be added. This is particularly useful for integrating OCU pre-purchase discounts at the product location, ensuring they render correctly in the cart drawer, cart page or minicart. By identifying the right node, OCU can apply the appropriate attributes, thus reflecting the discount accurately. |
+| Type     | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+|:---------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `string` | Specifies a selector for a node to which OCU attributes should be added. Integrating OCU pre-purchase discounts becomes seamless, ensuring they render accurately in locations such as the cart drawer, cart page, or minicart. By pinpointing the correct node, OCU can append the necessary attributes, ensuring the discount is displayed correctly. For those seeking added flexibility in managing discounts, consider exploring the [cartDiscountSelectors](https://github.com/ZipifyApps/ocu/wiki/Public-API#cartdiscountselectors) field. |
 
 **Example:**
 ```javascript
@@ -325,23 +328,23 @@ example of selectors:
 
 ## excludeActionButton
 
-| Type     | Description                                                                                                                                                                                                                                                                                   |
-|:---------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `string` | Specifies a selector for a button that should not have the ocuCheckout data attribute added. As a result, OCU-related events won't be triggered for this button. This setting is beneficial when inappropriate buttons inadvertently trigger OCU popups due to incorrect automatic selection. |
+| Type     | Description                                                                                                                                                                           |
+|:---------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `string` | Identifies a button that should be excluded from OCU-related events. This is useful to prevent inappropriate buttons from triggering OCU popups due to incorrect automatic detection. |
 
 **Example:**
 ```javascript
 Zipify.OCU.api.excludeActionButton = 'desired selector';
 ```
-Note: This configuration is particularly useful in cases where certain buttons have been mistakenly selected by OCU, causing them to display popups when clicked. By using this setting, OCU can be instructed to ignore and not apply its functionality to the specified button.
+> **Note:** This configuration is particularly useful in cases where certain buttons have been mistakenly selected by OCU, causing them to display popups when clicked. By using this setting, OCU can be instructed to ignore and not apply its functionality to the specified button.
 
 &nbsp;
 
 ## originFetch
 
-| Type       | Description                                                                                                                                                                                                          |
-|:-----------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `function` | Used to revert to the original fetch method, particularly when it has been overridden or monkey patched by other scripts. This is crucial for OCU as it relies on the native fetch functionality for its operations. |
+| Type       | Description                                                                                                                                                                                        |
+|:-----------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `function` | Used to revert to the original fetch method, particularly when it has been overridden by other scripts. This is crucial for OCU as it relies on the native fetch functionality for its operations. |
 
 **Example:**
 ```javascript
@@ -361,57 +364,79 @@ Zipify.OCU.api.originFetch = window.fetch;
 Zipify.OCU.api.customCartDrawerCloseButton = 'desired selector';
 ```
 
-This is beneficial in situations where the cart drawer might overlap with the OCU popup due to, for instance, z-index issues. By specifying the close button, you can ensure the cart drawer is closed appropriately when needed.
+> **Note:** This is beneficial in situations where the cart drawer might overlap with the OCU popup due to, for instance, z-index issues. By specifying the close button, you can ensure the cart drawer is closed appropriately when needed.
 
 &nbsp;
 
 ## axios
 
-| Type       | Description                                                                          |
-|:-----------|:-------------------------------------------------------------------------------------|
-| `function` | Provides the ability to override the default axios used by Zipify's OCU application. |
+| Type       | Description                                                                                                                                                 |
+|:-----------|:------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `function` | Allows the overriding of the default axios instance that OCU uses for its API calls. Useful if you have a specific axios configuration in your environment. |
 
 **Example:**
 ```javascript
-Zipify.OCU.api.axios={defaults:{headers:{common:{}}},create(){return this},request({url:e,method:t,data:n}){return this[t](e,n)},get:e=>new Promise((t,n)=>{let a={"Shop-Domain":"{{ shop.permanent_domain }}"};fetch(e,{method:"GET",headers:a}).then(e=>e.json()).then(e=>t({data:e})).catch(e=>n(e))}),post:(e,t,n)=>new Promise((a,o)=>{let h={"Shop-Domain":"{{ shop.permanent_domain }}"};/(add|change)\.js/.test(e)&&(h["Content-Type"]="application/json"),fetch(e,{method:"POST",body:JSON.stringify(t),headers:n?.headers||h}).then(e=>e.json()).then(e=>a({data:e})).catch(e=>o(e))})}
+Zipify.OCU.api.axios = '<your axios instance>'
 ```
 
-By overriding axios in this way, developers have the flexibility to customize HTTP requests to meet specific requirements or integrate with other scripts.
+> **Note:** By overriding axios in this way, developers have the flexibility to customize HTTP requests to meet specific requirements or integrate with other scripts.
 
 &nbsp;
 
-## customQuantityInput
+[//]: # (## customQuantityInput)
 
-| Type     | Description                                                                                               |
-|:---------|:----------------------------------------------------------------------------------------------------------|
-| `string` | Used to identify the input element containing the product quantity when there's a custom selector in use. |
+[//]: # ()
+[//]: # (| Type     | Description                                                                                               |)
 
-**Example:**
-```javascript
-Zipify.OCU.api.customQuantityInput = 'desired selector';
-```
+[//]: # (|:---------|:----------------------------------------------------------------------------------------------------------|)
 
-By specifying a custom selector with this configuration, developers can ensure that the Zipify OCU application correctly captures the quantity value, even if a non-standard input element or structure is used on the page.
+[//]: # (| `string` | Used to identify the input element containing the product quantity when there's a custom selector in use. |)
 
-&nbsp;
+[//]: # ()
+[//]: # (**Example:**)
 
-## refreshCart
+[//]: # (```javascript)
 
-| Type       | Description                                                      |
-|:-----------|:-----------------------------------------------------------------|
-| `function` | Used to provide a custom implementation for refreshing the cart. |
+[//]: # (Zipify.OCU.api.customQuantityInput = 'desired selector';)
 
-**Example:**
-```javascript
-Zipify.OCU.api.refreshCart = function refreshCart(cart) {
-    // Implement custom logic to refresh the cart based on the provided cart object.
-    // This can include updating cart UI, recalculating totals, or any other relevant operations.
-}
-```
+[//]: # (```)
 
-By defining a custom implementation for refreshCart, developers can integrate the Zipify OCU application seamlessly with their cart system, ensuring that the cart state remains consistent and up-to-date.
+[//]: # ()
+[//]: # (By specifying a custom selector with this configuration, developers can ensure that the Zipify OCU application correctly captures the quantity value, even if a non-standard input element or structure is used on the page.)
 
-&nbsp;
+[//]: # ()
+[//]: # (&nbsp;)
+
+
+[//]: # (:TODO Need to rename to update cart)
+[//]: # (## refreshCart)
+
+[//]: # ()
+[//]: # (| Type       | Description                                                      |)
+
+[//]: # (|:-----------|:-----------------------------------------------------------------|)
+
+[//]: # (| `function` | Used to provide a custom implementation for refreshing the cart. |)
+
+[//]: # ()
+[//]: # (**Example:**)
+
+[//]: # (```javascript)
+
+[//]: # (Zipify.OCU.api.refreshCart = function refreshCart&#40;cart&#41; {)
+
+[//]: # (    // Implement custom logic to refresh the cart based on the provided cart object.)
+
+[//]: # (    // This can include updating cart UI, recalculating totals, or any other relevant operations.)
+
+[//]: # (})
+
+[//]: # (```)
+
+[//]: # (By defining a custom implementation for refreshCart, developers can integrate the Zipify OCU application seamlessly with their cart system, ensuring that the cart state remains consistent and up-to-date.)
+
+[//]: # ()
+[//]: # (&nbsp;)
 
 ## isWindowLocationForClickListener
 
@@ -424,27 +449,39 @@ By defining a custom implementation for refreshCart, developers can integrate th
 Zipify.OCU.api.isWindowLocationForClickListener = true;
 ```
 
-By setting this property to true, developers can ensure that the Zipify OCU application's events take precedence over events from other scripts or apps. This is particularly helpful when there's a conflict between multiple event listeners attached to the button.
+> **Note:** By setting this property to true, developers can ensure that the Zipify OCU application's events take precedence over events from other scripts or apps. This is particularly helpful when there's a conflict between multiple event listeners attached to the button.
 
 &nbsp;
 
-## listenFormEvents
+[//]: # (:TODO check actuality)
+[//]: # (## listenFormEvents)
 
-| Type       | Description                                                                                                                                                                                                                                                                                                              |
-|:-----------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `function` | Used for form validation. It helps in scenarios where, for example, a product can be added without filling out the required fields. It's recommended to use this in conjunction with the [isFormInvalid](https://github.com/ZipifyApps/ocu/wiki/Public-API#isforminvalid) property for a seamless validation experience. |
+[//]: # ()
+[//]: # (| Type       | Description                                                                                                                                                                                                                                                                                                              |)
 
-**Example:**
-```javascript
-Zipify.OCU.api.listenFormEvents = () => {
-    // Your custom code to listen to form changes and determine the appropriate form state.
-    Zipify.OCU.api.isFormInvalid = value;  // Assign the value based on the validation result.
-};
-```
+[//]: # (|:-----------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|)
 
-&nbsp;
+[//]: # (| `function` | Used for form validation. It helps in scenarios where, for example, a product can be added without filling out the required fields. It's recommended to use this in conjunction with the [isFormInvalid]&#40;https://github.com/ZipifyApps/ocu/wiki/Public-API#isforminvalid&#41; property for a seamless validation experience. |)
 
-## isFormInvalid
+[//]: # ()
+[//]: # (**Example:**)
+
+[//]: # (```javascript)
+
+[//]: # (Zipify.OCU.api.listenFormEvents = &#40;&#41; => {)
+
+[//]: # (    // Your custom code to listen to form changes and determine the appropriate form state.)
+
+[//]: # (    Zipify.OCU.api.isFormInvalid = value;  // Assign the value based on the validation result.)
+
+[//]: # (};)
+
+[//]: # (```)
+
+[//]: # ()
+[//]: # (&nbsp;)
+
+## isFormInvalid*
 
 | Type      | Description                                                                                                                                                                                                                                                          |
 |:----------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -457,7 +494,7 @@ Zipify.OCU.api.isFormInvalid = verifiedFormCorrectness; // Boolean value represe
 
 &nbsp;
 
-## customFormValidate
+## customFormValidate*
 
 | Type       | Description                                                                                                                                                                                                                                                                        |
 |:-----------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -466,8 +503,10 @@ Zipify.OCU.api.isFormInvalid = verifiedFormCorrectness; // Boolean value represe
 **Example:**
 ```javascript
 Zipify.OCU.api.customFormValidate = () => {
-    Zipify.OCU.api.isFormInvalid = !($("desired selector").is(":checked")); // Verify if the desired element is checked.
-    if (Zipify.OCU.api.isFormInvalid) $("desired selector").show(); // Show the desired element if the form is invalid.        
+    const desiredElement = document.querySelector('.required-field');
+    Zipify.OCU.api.isFormInvalid = !desiredElement.checked; // Verify if the desired element is checked.
+
+    if (Zipify.OCU.api.isFormInvalid) desiredElement.style.display = 'block'; // Show the desired element if the form is invalid.        
 };
 ```
 
@@ -488,7 +527,7 @@ Zipify.OCU.api.callbackBeforeRedirect = () => {
 
 ### Practical Application:
 
-Consider a scenario where a merchant has both a cart drawer and an OCU product location in their store. If they desire that navigating to the cart should open the cart drawer instead of redirecting to a cart page, custom behavior can be written using this method.
+Consider a scenario where a store features both a cart drawer and an OCU product location. If the preference is to open the cart drawer rather than redirecting to a cart page, custom behavior can be implemented using this method.
 
 **Important:** Always ensure this method returns a Promise that resolves with an empty object.
 
@@ -532,7 +571,7 @@ Zipify.OCU.api.callbackAfterNativeClick = () => {
 ```
 ```javascript
 Zipify.OCU.api.callbackAfterNativeClick = () => {
-    setTimeout(OCUApi.renderOCUDiscounts, 1000);
+    setTimeout(Zipify.OCU.api.renderOCUDiscounts, 1000);
 };
 ```
 
@@ -547,24 +586,23 @@ Zipify.OCU.api.callbackAfterNativeClick = () => {
 **Example:**
 ```javascript
 Zipify.OCU.api.cartDiscountSelectors = {
-    cartSubtotal: 'desired selector for cart subtotal',
-    cartDiscount: 'desired selector for cart discount',
+    cartSubtotal: '.subtotal-price', // for cart subtotal
+    cartDiscount: '.discount-price', // for cart discount
     disableWasPrice: false,  // boolean value
     wasTotalPrice: true,     // boolean value
     totalProductsPrice(lineItem) {
-        return `[data-line-item-key="${lineItem?.key}"] desired selector`;
+        return `[data-line-item-key="${lineItem?.key}"] .price`;
     },
     productPrice(lineItem) {
-        return `[data-cart-item-id="${lineItem?.key}"] desired selector`;
+        return `[data-cart-item-id="${lineItem?.key}"] .price`;
     },
     showOriginalPrice(lineItem, state) {
-        if (!lineItem) return;
-        const cartItem = document.querySelector(`[data-ocu-total-block-custom="${lineItem.key}"]`);
+        const cartItem = document.querySelector(`[data-ocu-total-block-custom="${lineItem?.key}"]`);
         if (!cartItem) return;
         const originalItems = {
-            compare: cartItem.querySelector(`desired selector`),
-            now: cartItem.querySelector(`desired selector`),
-            savings: cartItem.querySelector(`desired selector`)
+            compare: cartItem.querySelector(`.compare-price`),
+            now: cartItem.querySelector(`.now-price`),
+            savings: cartItem.querySelector(`.savings-price`)
         };
         const ocuMoney = cartItem.querySelector('.ocu-money');
         if (state) ocuMoney?.remove();
@@ -584,23 +622,35 @@ Zipify.OCU.api.cartDiscountSelectors = {
 
 &nbsp;
 
-## dualPricing
+[//]: # (## dualPricing)
 
-| Type     | Description                                                                                                         |
-|:---------|:--------------------------------------------------------------------------------------------------------------------|
-| `object` | Enables the display of a secondary price in a different currency, which can be beneficial for international stores. |
+[//]: # ()
+[//]: # (| Type     | Description                                                                                                         |)
 
-**Example:**
-```javascript
-Zipify.OCU.api.dualPricing = {
-    row: false,           // Display price inline
-    rate: 5,              // Conversion rate (e.g., 1 primary currency unit = 5 of secondary currency)
-    currencyCode: 'EUR',  // Secondary currency's ISO code
-    moneyFormat: '€\{\{amount\}\}'  // Display format for the secondary price
-};
-```
+[//]: # (|:---------|:--------------------------------------------------------------------------------------------------------------------|)
 
-&nbsp;
+[//]: # (| `object` | Enables the display of a secondary price in a different currency, which can be beneficial for international stores. |)
+
+[//]: # ()
+[//]: # (**Example:**)
+
+[//]: # (```javascript)
+
+[//]: # (Zipify.OCU.api.dualPricing = {)
+
+[//]: # (    row: false,           // Display price inline)
+
+[//]: # (    rate: 5,              // Conversion rate &#40;e.g., 1 primary currency unit = 5 of secondary currency&#41;)
+
+[//]: # (    currencyCode: 'EUR',  // Secondary currency's ISO code)
+
+[//]: # (    moneyFormat: '€\{\{amount\}\}'  // Display format for the secondary price)
+
+[//]: # (};)
+
+[//]: # (```)
+
+[//]: # (&nbsp;)
 
 ## customRechargeUrl
 
@@ -615,70 +665,110 @@ Zipify.OCU.api.customRechargeUrl = 'https://custom.url';
 
 &nbsp;
 
-## productLocationOnly
+[//]: # (## productLocationOnly)
 
-| Type      | Description                                                                                                                                                                                                                                                                                                                        |
-|:----------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `boolean` | Determines whether the pre-purchase popup should only be triggered from the product location. This can be useful in avoiding interference with other apps that might utilize the checkout button on the cart for their unique functionalities. Ideally, it should be employed when funnels with only product locations are in use. |
+[//]: # ()
+[//]: # (| Type      | Description                                                                                                                                                                                                                                                                                                                        |)
 
-**Example:**
-```javascript
-Zipify.OCU.api.productLocationOnly = true;
-```
+[//]: # (|:----------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|)
 
-&nbsp;
+[//]: # (| `boolean` | Determines whether the pre-purchase popup should only be triggered from the product location. This can be useful in avoiding interference with other apps that might utilize the checkout button on the cart for their unique functionalities. Ideally, it should be employed when funnels with only product locations are in use. |)
 
-## isButtonDisabledAfterClick
+[//]: # ()
+[//]: # (**Example:**)
 
-| Type      | Description                                                                                                                                                                                                                                            |
-|:----------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `boolean` | Allows bypassing the OCU's default behavior of preventing events on disabled buttons. If a button is marked as disabled, OCU typically prevents its associated events. By setting this field to true, OCU will ignore its default prevention behavior. |
+[//]: # (```javascript)
 
-**Example:**
-```javascript
-Zipify.OCU.api.isButtonDisabledAfterClick = true;
-```
+[//]: # (Zipify.OCU.api.productLocationOnly = true;)
 
-&nbsp;
+[//]: # (```)
 
-## fireAddToCartEvent
+[//]: # ()
+[//]: # (&nbsp;)
 
-| Type       | Description                                                                                                                                                                                                                                                                                                                 |
-|:-----------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `function` | Provides the ability to handle a cart event via a custom method, especially when the 'skip cart' feature of OCU (One Click Upsell) is enabled. This functionality is particularly useful for tracking events or integrating with analytics services that may not work as expected when OCU's 'skip cart' feature is active. |
+[//]: # (## isButtonDisabledAfterClick)
 
-**Example:**
-```javascript
-Zipify.OCU.api.fireAddToCartEvent = (cart) => {
-    // Custom code to handle the event
-}
-```
+[//]: # ()
+[//]: # (| Type      | Description                                                                                                                                                                                                                                            |)
 
-**Advanced Example:**
-```javascript
-OCUApi.fireAddToCartEvent = (cart) => {
-    // Check for necessary window objects or functions
-    if (!window.someRequiredFunction || !window.someRequiredObject) return;
+[//]: # (|:----------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|)
 
-    // Process or store some data
-    localStorage.setItem('ExampleData', value);
+[//]: # (| `boolean` | Allows bypassing the OCU's default behavior of preventing events on disabled buttons. If a button is marked as disabled, OCU typically prevents its associated events. By setting this field to true, OCU will ignore its default prevention behavior. |)
 
-    // Iterate over tracking pixels and fire tracking events
-    someTrackingArray.forEach((element) => {
-        fireTrackingEvent(element, cart);
-    });
+[//]: # ()
+[//]: # (**Example:**)
 
-    // ... other custom logic
-};
-```
+[//]: # (```javascript)
 
-&nbsp;
+[//]: # (Zipify.OCU.api.isButtonDisabledAfterClick = true;)
+
+[//]: # (```)
+
+[//]: # ()
+[//]: # (&nbsp;)
+
+[//]: # (:TODO Uncomment when logic will be added to snippet also for regular flow - not only skip cart and + real example )
+[//]: # (## fireAddToCartEvent)
+
+[//]: # ()
+[//]: # (| Type       | Description                                                                                                                                                                                                                                                                                                                                    |)
+
+[//]: # (|:-----------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|)
+
+[//]: # (| `function` | add pixel tracking Provides the ability to handle a cart event via a custom method, especially when the 'skip cart' feature of OCU &#40;One Click Upsell&#41; is enabled. This functionality is particularly useful for tracking events or integrating with analytics services that may not work as expected when OCU's 'skip cart' feature is active. |)
+
+[//]: # ()
+[//]: # (**Example:**)
+
+[//]: # (```javascript)
+
+[//]: # (Zipify.OCU.api.fireAddToCartEvent = &#40;cart&#41; => {)
+
+[//]: # (    // Custom code to handle the event)
+
+[//]: # (})
+
+[//]: # (```)
+
+[//]: # (**Advanced Example:**)
+
+[//]: # (```javascript)
+
+[//]: # (OCUApi.fireAddToCartEvent = &#40;cart&#41; => {)
+
+[//]: # (    // Check for necessary window objects or functions)
+
+[//]: # (    if &#40;!window.someRequiredFunction || !window.someRequiredObject&#41; return;)
+
+[//]: # ()
+[//]: # (    // Process or store some data)
+
+[//]: # (    localStorage.setItem&#40;'ExampleData', value&#41;;)
+
+[//]: # ()
+[//]: # (    // Iterate over tracking pixels and fire tracking events)
+
+[//]: # (    someTrackingArray.forEach&#40;&#40;element&#41; => {)
+
+[//]: # (        fireTrackingEvent&#40;element, cart&#41;;)
+
+[//]: # (    }&#41;;)
+
+[//]: # ()
+[//]: # (    // ... other custom logic)
+
+[//]: # (};)
+
+[//]: # (```)
+
+[//]: # ()
+[//]: # (&nbsp;)
 
 ## preventEventBeforeNativeClick
 
-| Type      | Description                                                                                                                                                                                                                                                     |
-|:----------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `boolean` | Provides the ability to call preventDefault, stopPropagation, and stopImmediatePropagation for the event on the product location. This is particularly useful when other applications conflict with OCU (One Click Upsell) and requires preventing such events. |
+| Type      | Description                                                                                                                                                                                                                                  |
+|:----------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `boolean` | Provides the ability to call preventDefault, stopPropagation, and stopImmediatePropagation for the event on the product location. This is particularly useful when other applications conflict with OCU and requires preventing such events. |
 
 **Example:**
 ```javascript
@@ -687,7 +777,7 @@ Zipify.OCU.api.preventEventBeforeNativeClick = true;
 
 &nbsp;
 
-## enableCollectionLocation
+## enableCollectionLocation*
 
 | Type      | Description                                                                               |
 |:----------|:------------------------------------------------------------------------------------------|
@@ -698,11 +788,11 @@ Zipify.OCU.api.preventEventBeforeNativeClick = true;
 Zipify.OCU.api.enableCollectionLocation = '{{ template.name }}' === 'collection';
 ```
 
-Note: To display the OCU (One Click Upsell) popup using this feature, product data from the liquid template is required. See next field: [product](https://github.com/ZipifyApps/ocu/wiki/Public-API#product) for further details.
+> **&ast;Note:**  To display the OCU popup using this feature, product data from the liquid template is required. See next field: [product](https://github.com/ZipifyApps/ocu/wiki/Public-API#product) for further details.
 
 &nbsp;
 
-## enableCustomPages
+## enableCustomPages*
 
 | Type    | Description                                                                        |
 |:--------|:-----------------------------------------------------------------------------------|
@@ -721,11 +811,11 @@ Zipify.OCU.api.enableCustomPages = [
 ];
 ```
 
-Note: To display the OCU (One Click Upsell) popup using this feature, product data from the liquid template is required. See next field: [product](https://github.com/ZipifyApps/ocu/wiki/Public-API#product) for further details.
+> **&ast;Note:** To display the OCU popup using this feature, product data from the liquid template is required. See next field: [product](https://github.com/ZipifyApps/ocu/wiki/Public-API#product) for further details.
 
 &nbsp;
 
-## customPageName
+## customPageName*
 
 | Type     | Description                                                                                                                                                                                                                                                                |
 |:---------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -736,7 +826,7 @@ Note: To display the OCU (One Click Upsell) popup using this feature, product da
 Zipify.OCU.api.customPageName = 'pageName';
 ```
 
-Note: To display the OCU (One Click Upsell) popup using this feature, product data from the liquid template is required. See next field: [product](https://github.com/ZipifyApps/ocu/wiki/Public-API#product) for further details.
+> **&ast;Note:** To display the OCU popup using this feature, product data from the liquid template is required. See next field: [product](https://github.com/ZipifyApps/ocu/wiki/Public-API#product) for further details.
 
 &nbsp;
 
@@ -761,71 +851,100 @@ Zipify.OCU.api.beforeCreate = () => window.closeCart?.();
 
 **Example:**
 ```javascript
-Zipify.OCU.api.product = {{ product | json }};
-```
-
-If you know the product handle and want to fetch the product:
-
-**Example:**
-```javascript
 Zipify.OCU.api.product = {{ all_products['your-product-handle'] | json }};
 ```
 
 &nbsp;
 
-## cart
+[//]: # (## cart)
 
-| Type    | Description                                                                                                                                                                 |
-|:--------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `array` | Used to maintain the current state of the cart, especially when utilizing an optional cart API call. This becomes handy, for instance, when the cart has undergone updates. |
+[//]: # ()
+[//]: # (| Type    | Description                                                                                                                                                                 |)
 
-**Example:**
-```javascript
-Zipify.OCU.api.callbackBeforeRedirect = () =>
-    fetch('/cart.js')
-        .then((res) => res.json())
-        .then((cart) => {
-           Zipify.OCU.api.cart = cart;
-        });
-```
+[//]: # (|:--------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|)
 
-&nbsp;
+[//]: # (| `array` | Used to maintain the current state of the cart, especially when utilizing an optional cart API call. This becomes handy, for instance, when the cart has undergone updates. |)
 
-## shopPayDraftOrder
+[//]: # ()
+[//]: # (**Example:**)
 
-| Type      | Description                                                                  |
-|:----------|:-----------------------------------------------------------------------------|
-| `boolean` | Used to enable the functionality to redirect users to a ShopPay draft order. |
+[//]: # (```javascript)
 
-**Example:**
-```javascript
-Zipify.OCU.api.shopPayDraftOrder = true;
-```
+[//]: # (Zipify.OCU.api.callbackBeforeRedirect = &#40;&#41; =>)
 
-&nbsp;
+[//]: # (    fetch&#40;'/cart.js'&#41;)
 
-## navidiumAddProtection
+[//]: # (        .then&#40;&#40;res&#41; => res.json&#40;&#41;&#41;)
 
-| Type     | Description                                                                                                  |
-|:---------|:-------------------------------------------------------------------------------------------------------------|
-| `method` | Used to add the capability for a custom implementation of the Navidium app's method for enabling protection. |
+[//]: # (        .then&#40;&#40;cart&#41; => {)
 
-**Example:**
-```javascript
-Zipify.OCU.api.navidiumAddProtection = async (variantId) => {
-    try {
-        const str = `return ${addProtection.toString().replace("location.href = '/checkout';", '')}`;
-        return (new Function(str)())(variantId);
-    } catch (e) {
-        console.log(e);
-        return false;
-    }
-};
-```
+[//]: # (           Zipify.OCU.api.cart = cart;)
 
-Note: This adjustment was made due to recent changes in the Navidium app's behavior. In certain cases, Navidium's default redirection to checkout may conflict with OCU's functionality.
+[//]: # (        }&#41;;)
 
-&nbsp;
+[//]: # (```)
+
+[//]: # ()
+[//]: # (&nbsp;)
+
+[//]: # (## shopPayDraftOrder)
+
+[//]: # ()
+[//]: # (| Type      | Description                                                                  |)
+
+[//]: # (|:----------|:-----------------------------------------------------------------------------|)
+
+[//]: # (| `boolean` | Used to enable the functionality to redirect users to a ShopPay draft order. |)
+
+[//]: # ()
+[//]: # (**Example:**)
+
+[//]: # (```javascript)
+
+[//]: # (Zipify.OCU.api.shopPayDraftOrder = true;)
+
+[//]: # (```)
+
+[//]: # ()
+[//]: # (&nbsp;)
+
+[//]: # (## navidiumAddProtection)
+
+[//]: # ()
+[//]: # (| Type     | Description                                                                                                  |)
+
+[//]: # (|:---------|:-------------------------------------------------------------------------------------------------------------|)
+
+[//]: # (| `method` | Used to add the capability for a custom implementation of the Navidium app's method for enabling protection. |)
+
+[//]: # ()
+[//]: # (**Example:**)
+
+[//]: # (```javascript)
+
+[//]: # (Zipify.OCU.api.navidiumAddProtection = async &#40;variantId&#41; => {)
+
+[//]: # (    try {)
+
+[//]: # (        const str = `return ${addProtection.toString&#40;&#41;.replace&#40;"location.href = '/checkout';", ''&#41;}`;)
+
+[//]: # (        return &#40;new Function&#40;str&#41;&#40;&#41;&#41;&#40;variantId&#41;;)
+
+[//]: # (    } catch &#40;e&#41; {)
+
+[//]: # (        console.log&#40;e&#41;;)
+
+[//]: # (        return false;)
+
+[//]: # (    })
+
+[//]: # (};)
+
+[//]: # (```)
+
+[//]: # (> **Note:** This adjustment was made due to recent changes in the Navidium app's behavior. In certain cases, Navidium's default redirection to checkout may conflict with OCU's functionality.)
+
+[//]: # (&nbsp;)
 
 ## moneyFormat
 
@@ -841,7 +960,7 @@ Zipify.OCU.api.moneyFormat = Shopify.money_format;
 
 &nbsp;
 
-## customSkipCart
+## customSkipCart*
 
 | Type      | Description                                                                                                                                                                                                                                                                                                                               |
 |:----------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -852,7 +971,7 @@ Zipify.OCU.api.moneyFormat = Shopify.money_format;
 Zipify.OCU.api.customSkipCart = true;
 Zipify.OCU.api.getCustomAddToCartData = (context) => {
     try {
-        // code to extract id, quantity, and payload
+        // code to get id, quantity, and payload
 
         return { id, quantity, payload };
     } catch (e) {
@@ -879,9 +998,9 @@ Zipify.OCU.api.customAllowUpsellsValidation = () => true;
 
 ## preventRestoreXMLHttp
 
-| Type      | Description                                                                                                                                                                                                                                                     |
-|:----------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `boolean` | Controls the restoration of the XMLHttpRequest object. When set to true, the restoration process is halted. Especially beneficial when integrating with platforms like Klickly where the default XMLHttpRequest behavior might not align with desired outcomes. |
+| Type      | Description                                                                                                                                                                                                                                                                                                     |
+|:----------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `boolean` | OCU, by default, restores the XMLHttpRequest object. This setting allows you to control this behavior. When set to true, the restoration process is halted. Especially beneficial when integrating with platforms like Klickly where the default XMLHttpRequest behavior might not align with desired outcomes. |
 
 **Example:**
 ```javascript
@@ -890,20 +1009,29 @@ Zipify.OCU.api.preventRestoreXMLHttp = true;
 
 &nbsp;
 
-## customUpdateCart
+[//]: # (## customUpdateCart)
 
-| Type       | Description                                                                                                                                                                                                   |
-|:-----------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `function` | Enables a custom method for updating the cart, especially for the Upgrade OCU offer. This provides flexibility in how the cart is fetched and updated, depending on unique integration needs or requirements. |
+[//]: # ()
+[//]: # (| Type       | Description                                                                                                                                                                                                   |)
 
-**Example:**
-```javascript
-Zipify.OCU.api.customUpdateCart = () => fetch('/cart.js').then((res) => res.json()).then(res => ({data: res}));
-```
+[//]: # (|:-----------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|)
 
-Note: Using this function may be necessary when the default method for updating the cart is not compatible or efficient for certain setups or integrations.
+[//]: # (| `function` | Enables a custom method for updating the cart, especially for the Upgrade OCU offer. This provides flexibility in how the cart is fetched and updated, depending on unique integration needs or requirements. |)
 
-&nbsp;
+[//]: # ()
+[//]: # (**Example:**)
+
+[//]: # (```javascript)
+
+[//]: # (Zipify.OCU.api.customUpdateCart = &#40;&#41; => fetch&#40;'/cart.js'&#41;.then&#40;&#40;res&#41; => res.json&#40;&#41;&#41;.then&#40;res => &#40;{data: res}&#41;&#41;;)
+
+[//]: # (```)
+
+[//]: # ()
+[//]: # (> **Note:** Using this function may be necessary when the default method for updating the cart is not compatible or efficient for certain setups or integrations.)
+
+[//]: # ()
+[//]: # (&nbsp;)
 
 ## customShippingInsurance
 
@@ -930,22 +1058,6 @@ Zipify.OCU.api.customShippingInsurance = {
 
 ## Other opportunities
 
-| Opportunity                     | Description                                                                                                              |
-|:--------------------------------|:-------------------------------------------------------------------------------------------------------------------------|
-| Fix popup styles with style tag | You can also use the style tag to fix broken styles. For example, when other apps affect styles or apply styles on tags. |
-
-**Example:**
-```javascript
-<style>
-  main.ocu-main {
-    padding-top: initial;
-    padding-bottom: initial;
-  }
-</style>
-```
-
-&nbsp;
-
 | Opportunity             | Description                                                                                                                                        |
 |:------------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------|
 | Use liquid control flow | Liquid provides dynamic content rendering within Shopify templates. You can integrate conditions within snippets for more tailored customizations. |
@@ -957,4 +1069,4 @@ Zipify.OCU.api.customShippingInsurance = {
 {% endif %}
 ```
 
-Note: remember about [Using Liquid for Customizations](https://github.com/ZipifyApps/ocu/wiki/Public-API#using-liquid-for-customizations).
+> **Note:** remember about [Using Liquid for Customizations](https://github.com/ZipifyApps/ocu/wiki/Public-API#using-liquid-for-customizations).
