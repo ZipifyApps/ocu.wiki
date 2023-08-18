@@ -36,7 +36,7 @@ If you're familiar with Liquid and want to leverage its capabilities for your OC
 ```javascript
 Zipify.OCU.api.customCheckoutButton = 'desired selector';
 
-// example of selectors: '.someClass', '#buttonId'
+// example of selectors: '.some-class', '#button-id'
 ```
 
 &nbsp;
@@ -51,7 +51,7 @@ Zipify.OCU.api.customCheckoutButton = 'desired selector';
 ```javascript
 Zipify.OCU.api.customBuyNowButton = 'desired selector';
 
-// example of selectors: '.someClass', '#buttonId'
+// example of selectors: '.some-class', '#button-id'
 ```
 
 &nbsp;
@@ -66,7 +66,7 @@ Zipify.OCU.api.customBuyNowButton = 'desired selector';
 ```javascript
 Zipify.OCU.api.customAddToCartButton = 'desired selector';
 
-// examples of selectors: '.addToCartClass', '#addToCartButtonId'
+// examples of selectors: '.add-to-cart-class', '#add-to-cart-button-id'
 ```
 
 &nbsp;
