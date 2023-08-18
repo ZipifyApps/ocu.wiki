@@ -41,6 +41,21 @@ Zipify.OCU.api.customCheckoutButton = 'desired selector';
 
 &nbsp;
 
+## customBuyNowButton
+
+| Type     | Description                                                                                                                                                                                                                       |
+|:---------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `string` | Used to specify a particular button element in the store by its CSS selector. This ensures that OCU can correctly interact with the "Buy Now" button, especially if the default button is not detected or needs to be overridden. |
+
+**Example:**
+```javascript
+Zipify.OCU.api.customBuyNowButton = 'desired selector';
+
+// example of selectors: '.someClass', '#buttonId'
+```
+
+&nbsp;
+
 ## customAddToCartButton
 
 | Type     | Description                                                                                                                                                                                                                                                                                                                                                                                                                                |
