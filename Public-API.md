@@ -9,7 +9,7 @@ Before using the custom fields provided in this guide, you must first include th
 To enable OCU API, paste the following initialization code:
 
 ```javascript
-((o,c,u)=>{o[c]=o[c]||{},o[u]=o[u]||{},o[c].OCU={api:o[u]}})(window,'Zipify','OCUApi');
+((o,c,u)=>{o[c]=o[c]||{},o[u]=o[u]||{},o[c].OCU=o[c].OCU||{api:o[u]}})(window,'Zipify','OCUApi');
 ```
 
 Once the initial setup is complete, you can start using the custom fields detailed in this guide. Each custom field section will provide you with its type, a description, example usage, and, in some cases, a brief explanation of its purpose.
