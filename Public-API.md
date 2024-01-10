@@ -199,7 +199,7 @@ Zipify.OCU.api.customButtonLoader = (event) => {
         const startLoading = () => element.classList.add('desiredClassForLoadingState'):
     
         // Function to remove the loading class from the button element.
-        const endLoading = () => element.classList.remove(selector);
+        const endLoading = () => element.classList.remove('desiredClassForLoadingState');
         
         return { startLoading, endLoading } 
     } catch (e) {
