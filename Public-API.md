@@ -194,7 +194,7 @@ Zipify.OCU.api.customButtonLoader = (event) => {
         const loaderTemplate = '<div class="customLoaderClass"></div>';
         event.target.insertAdjacentHTML('afterbegin', loaderTemplate);
 
-        // Also you car return an object with methods to start and end loading
+        // Also you can return an object with methods to start and end loading
         // Function to add the loading class to the button element.
         const startLoading = () => element.classList.add('desiredClassForLoadingState'):
     
