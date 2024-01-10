@@ -181,7 +181,7 @@ Zipify.OCU.api.customAddToCartFetch = ({ url, method, data }) => {
 
 | Type       | Description                                                                                                                                                                                                                                                          |
 |:-----------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `function` | Enables the customization of the checkout button's loading state. This can be achieved through the addition of styles, classes, or by embedding a custom loading template. This is useful to ensure consistency in design and user experience during loading states. |
+| `function` | Enables the customization of the (checkout or add to cart) button's loading state. This can be achieved through the addition of styles, classes, or by embedding a custom loading template. This is useful to ensure consistency in design and user experience during loading states. |
 
 **Example**:
 ```javascript
@@ -193,6 +193,15 @@ Zipify.OCU.api.customButtonLoader = (event) => {
         // Insert a custom loading template or spinner to the button
         const loaderTemplate = '<div class="customLoaderClass"></div>';
         event.target.insertAdjacentHTML('afterbegin', loaderTemplate);
+
+        // Also you car return an object with methods to start and end loading
+        // Function to add the loading class to the button element.
+        const startLoading = () => element.classList.add('desiredClassForLoadingState'):
+    
+        // Function to remove the loading class from the button element.
+        const endLoading = () => element.classList.remove(selector);
+        
+        return { startLoading, endLoading } 
     } catch (e) {
         console.error('Error applying custom loader:', e);
     }
