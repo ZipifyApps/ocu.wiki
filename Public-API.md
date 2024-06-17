@@ -1063,6 +1063,20 @@ Zipify.OCU.api.customShippingInsurance = {
 };
 ```
 
+## currencyCode
+
+| Type     | Description                                                                                                     |
+|:---------|:----------------------------------------------------------------------------------------------------------------|
+| `String` | Custom currency code. Using in `helpers.currencyRate` when the `Shopify.currency` is undefined, for example, from liquid `{{ cart \| json }}`. |
+
+**Example:**
+```liquid
+Zipify.OCUApi.currencyCode = {{ cart | json }}
+
+```
+Make the `helpers.currencyRate()` return the `{ active: OCUApi.currencyCode, rate: 1 }`
+
+
 &nbsp;
 
 ## Other opportunities
