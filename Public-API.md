@@ -786,7 +786,7 @@ Zipify.OCU.api.preventEventBeforeNativeClick = true;
 
 &nbsp;
 
-## enableCollectionLocation*
+## enableCollectionLocation* (Deprecated)
 
 | Type      | Description                                                                               |
 |:----------|:------------------------------------------------------------------------------------------|
