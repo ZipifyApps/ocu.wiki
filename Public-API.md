@@ -262,7 +262,7 @@ Zipify.OCU.api.getCustomAddToCartData = () => {
             quantity: quantity ?? 1
         };
     } catch (e) {
-        console.error(e);
+        console.log(e.message);
         return {};
     }
 };
