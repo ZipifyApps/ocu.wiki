@@ -824,13 +824,13 @@ Zipify.OCU.api.enableCustomPages = [
 
 &nbsp;
 
-## customPageName*
+## customPageName* (Deprecated)
 
 | Type     | Description                                                                                                                                                                                                                                                                |
 |:---------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `string` | Used to provide the ability to specify a custom page name for handling the display of the pre-purchase popup on a custom page. This should be used in conjunction with the [enableCustomPages](https://github.com/ZipifyApps/ocu/wiki/Public-API#enablecustompages) field. |
 
-**Example:** (Deprecated)
+**Example:** 
 ```javascript
 Zipify.OCU.api.customPageName = 'pageName';
 ```
