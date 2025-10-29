@@ -16,7 +16,7 @@ Automatically add/remove gift items based on cart threshold using OCU (One Click
 3. In the left sidebar, find "Snippets" section
 4. Click "Add a new snippet"
 5. Name it: `ocu-gift`
-6. Paste the OCU Gift Manager code (provided beloq)
+6. Paste the OCU Gift Manager code (provided below)
 7. Click "Save"
 
 ```javascript
