@@ -157,18 +157,3 @@ hide: {
 }
 ```
 
----
-
-## Testing
-
-1. Add products to cart until total is **below** threshold
-   - Verify gifts are NOT in cart
-
-2. Add more products to reach threshold
-   - Verify gifts are automatically added
-
-3. Remove products to go below threshold
-   - Verify gifts are automatically removed
-
-4. Check that hidden controls are properly hidden
-
