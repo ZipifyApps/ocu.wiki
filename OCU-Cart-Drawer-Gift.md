@@ -72,27 +72,13 @@ hide: {
 
 #### Parameters explained:
 
-**`threshold`** (number)
-- Cart total in cents (e.g., 7500 = $75.00)
-- Gifts are added when cart total ≥ threshold
-- Gifts are removed when cart total < threshold
-
-**`giftItems`** (array of numbers)
-- List of Shopify variant IDs to add as gifts
-- Can have multiple gift items
-- All items in array will be added together
-
-**`hide.quantity`** (boolean)
-- `true` = Hide quantity selector for gift items
-- `false` = Show quantity selector (customer can modify)
-
-**`hide.price`** (boolean)
-- `true` = Hide price for gift items
-- `false` = Show price
-
-**`hide.removeButton`** (boolean)
-- `true` = Hide remove button (customer cannot remove)
-- `false` = Show remove button
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `threshold` | number | Cart total in cents (e.g., 7500 = $75.00)<br>• Gifts are added when cart total ≥ threshold<br>• Gifts are removed when cart total < threshold |
+| `giftItems` | array of numbers | List of Shopify variant IDs to add as gifts<br>• Can have multiple gift items<br>• All items in array will be added together |
+| `hide.quantity` | boolean | • `true` = Hide quantity selector for gift items<br>• `false` = Show quantity selector (customer can modify) |
+| `hide.price` | boolean | • `true` = Hide price for gift items<br>• `false` = Show price |
+| `hide.removeButton` | boolean | • `true` = Hide remove button (customer cannot remove)<br>• `false` = Show remove button |
 
 ---
 
