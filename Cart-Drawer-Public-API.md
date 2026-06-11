@@ -18,11 +18,11 @@ To place your code on the storefront, follow the [Using Liquid for Customization
 
 ## Base Events
 
-### ocu:cart:loaded
+### Cart loaded
 
-| Type    | Description                                                                                                                                                                          |
-|:--------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `event` | Fired once the Cart Drawer is fully loaded and ready to use. Use it as the entry point for all customizations: any of the events below can be safely dispatched after it has fired. |
+| Event             | Description                                                                                                                                                                          |
+|:------------------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `ocu:cart:loaded` | Fired once the Cart Drawer is fully loaded and ready to use. Use it as the entry point for all customizations: any of the events below can be safely dispatched after it has fired. |
 
 **Example:**
 ```javascript
@@ -33,11 +33,11 @@ addEventListener('ocu:cart:loaded', () => {
 
 &nbsp;
 
-### ocu:cart:open
+### Open cart
 
-| Type    | Description                                                                                              |
-|:--------|:-----------------------------------------------------------------------------------------------------------|
-| `event` | Dispatch this event to open the Cart Drawer. The cart contents are refreshed automatically before rendering. |
+| Event           | Description                                                                                              |
+|:----------------|:-----------------------------------------------------------------------------------------------------------|
+| `ocu:cart:open` | Dispatch this event to open the Cart Drawer. The cart contents are refreshed automatically before rendering. |
 
 **Example:**
 ```javascript
@@ -46,11 +46,11 @@ dispatchEvent(new Event('ocu:cart:open'));
 
 &nbsp;
 
-### ocu:cart:open:updated
+### Open updated cart
 
-| Type    | Description                                                                                                                                                                                                       |
-|:--------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `event` | Dispatch this event to re-fetch the cart first and open the Cart Drawer once the update completes. Useful when your code has just modified the cart through the Shopify AJAX API and the drawer must show the latest state. |
+| Event                   | Description                                                                                                                                                                                                       |
+|:------------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `ocu:cart:open:updated` | Dispatch this event to re-fetch the cart first and open the Cart Drawer once the update completes. Useful when your code has just modified the cart through the Shopify AJAX API and the drawer must show the latest state. |
 
 **Example:**
 ```javascript
@@ -59,11 +59,11 @@ dispatchEvent(new Event('ocu:cart:open:updated'));
 
 &nbsp;
 
-### ocu:cart:update
+### Update cart
 
-| Type    | Description                                                                                                                  |
-|:--------|:--------------------------------------------------------------------------------------------------------------------------------|
-| `event` | Dispatch this event to re-fetch the cart and re-render the Cart Drawer contents and the cart counter without opening the drawer. |
+| Event             | Description                                                                                                                  |
+|:------------------|:--------------------------------------------------------------------------------------------------------------------------------|
+| `ocu:cart:update` | Dispatch this event to re-fetch the cart and re-render the Cart Drawer contents and the cart counter without opening the drawer. |
 
 **Example:**
 ```javascript
@@ -72,11 +72,11 @@ dispatchEvent(new Event('ocu:cart:update'));
 
 &nbsp;
 
-### ocu:cart:updated
+### Cart updated
 
-| Type    | Description                                                                                                                         |
-|:--------|:-----------------------------------------------------------------------------------------------------------------------------------|
-| `event` | Fired when the cart has been re-fetched and the Cart Drawer has been re-rendered. Listen to it to run code after the cart refreshes. |
+| Event              | Description                                                                                                                         |
+|:-------------------|:-----------------------------------------------------------------------------------------------------------------------------------|
+| `ocu:cart:updated` | Fired when the cart has been re-fetched and the Cart Drawer has been re-rendered. Listen to it to run code after the cart refreshes. |
 
 **Example:**
 ```javascript
@@ -87,11 +87,11 @@ addEventListener('ocu:cart:updated', () => {
 
 &nbsp;
 
-### ocu:cart:changing
+### Cart changing
 
-| Type    | Description                                                                                            |
-|:--------|:--------------------------------------------------------------------------------------------------------|
-| `event` | Fired when a cart change starts, for example when a customer clicks an "Add to cart" button on the page. |
+| Event               | Description                                                                                            |
+|:--------------------|:--------------------------------------------------------------------------------------------------------|
+| `ocu:cart:changing` | Fired when a cart change starts, for example when a customer clicks an "Add to cart" button on the page. |
 
 **Example:**
 ```javascript
@@ -102,11 +102,11 @@ addEventListener('ocu:cart:changing', () => {
 
 &nbsp;
 
-### ocu:product:added
+### Product added
 
-| Type    | Description                                                                                                         |
-|:--------|:-----------------------------------------------------------------------------------------------------------------------|
-| `event` | Fired when a product has been added to the cart. The added line item is available in the `event.detail.item` property. |
+| Event               | Description                                                                                                         |
+|:--------------------|:-----------------------------------------------------------------------------------------------------------------------|
+| `ocu:product:added` | Fired when a product has been added to the cart. The added line item is available in the `event.detail.item` property. |
 
 **Example:**
 ```javascript
