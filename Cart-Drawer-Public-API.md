@@ -147,6 +147,75 @@ class SubscribeCartChange {
 new SubscribeCartChange(exampleCallback);
 ```
 
+If you also need to know exactly what changed, use the extended variant below. It compares the current cart state (available at `Zipify.Cart.cart`) with the previous one after every change and passes the `added`, `removed`, and `quantityChanged` line items to your callback:
+
+```javascript
+// Subscribe to common cart changes
+class SubscribeCartChange {
+    callback;
+    lastCart;
+    events = {
+        'ocu:cart:changing': 'ocu:product:added',
+        'ocu:cart:update': 'ocu:cart:updated',
+    };
+    constructor(callback) {
+        this.callback = callback;
+        this.cartChanged = this.cartChanged.bind(this)
+        this.subscribe();
+    }
+    listen(event) {
+        addEventListener(event, this.cartChanged, { once: true });
+    }
+    cartChanged() {
+        const cart = Zipify.Cart.cart;
+        const currentIds = cart.items.map(item => item.id);
+        const removed = this.lastCart.items.filter(item => !currentIds.includes(item.id));
+
+        const added = [];
+        const quantityChanged = [];
+
+        for (const item of cart.items) {
+          const lastItem = this.lastCart.items.find(last => last.id === item.id);
+
+          if (!lastItem) {
+            added.push(item);
+            continue;
+          }
+
+          if (Number(item.quantity) !== Number(lastItem.quantity)) {
+            quantityChanged.push(item);
+          }
+        }
+
+        this.lastCart = this.clone(Zipify.Cart.cart);
+
+        if (added.length || removed.length || quantityChanged.length) {
+          this.callback({
+            added,
+            removed,
+            quantityChanged
+          });
+        }
+    }
+    subscribe() {
+        addEventListener('ocu:cart:loaded', () => {
+            this.lastCart = this.clone(Zipify.Cart.cart);
+        });
+
+        Object.entries(this.events).forEach(([start, end]) => {
+            addEventListener(start, () => this.listen(end));
+        });
+    }
+    clone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+}
+
+new SubscribeCartChange(({ added, removed, quantityChanged }) => {
+  console.log({ added, removed, quantityChanged });
+})
+```
+
 &nbsp;
 
 ## Open Cart Drawer
